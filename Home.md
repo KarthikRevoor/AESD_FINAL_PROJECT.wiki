@@ -9,21 +9,4 @@
 - **Pi-B** receives via NAPI, parses payload, updates **SPI LCD**, and can toggle an **LED/buzzer** on thresholds.
 
 ### Diagram
-```mermaid
-graph LR
-  subgraph Pi-A
-    SA[Sensor (BME280)]
-    UA[Sender App (UDP/raw on mnet0)]
-    KA[Kernel Driver mnet0 (NAPI, SKBs)]
-    MACA[Ethernet MAC/PHY (RJ45)]
-  end
-  LINK[Cat5e/6 Ethernet Cable]
-  subgraph Pi-B
-    MACB[Ethernet MAC/PHY (RJ45)]
-    KB[Kernel Driver mnet0 (NAPI, SKBs)]
-    UB[Receiver App (parse + logic)]
-    LCD[SPI LCD (spidev)]
-    ACT[Actuator (LED/Buzzer) - optional]
-  end
-  SA --> UA --> KA --> MACA --> LINK --> MACB --> KB --> UB --> LCD
-  UB --> ACT
+<img width="490" height="865" alt="image" src="https://github.com/user-attachments/assets/2d73ca04-9119-4d62-99ff-e910af82a5c9" />
