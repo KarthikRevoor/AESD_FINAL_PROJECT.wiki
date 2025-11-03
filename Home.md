@@ -66,9 +66,9 @@ No code reused from previous semesters.
 ## 8. Source Code Organization
 | Repo | URL | Contents |
 |------|-----|-----------|
-| OS / Build | https://github.com/<user>/br-mnet | Buildroot + external tree (`configs/`, `board/`, `overlay/`) |
-| Kernel Driver | https://github.com/<user>/mnet-driver | `mnet0` out-of-tree module (`net_device`, NAPI, ethtool) |
-| Applications | https://github.com/<user>/mnet-apps | Sender (BME280) + Receiver (SPI LCD + actuator) |
+| OS / Build | https://github.com/KarthikRevoor/br-mnet | Buildroot + external tree (`configs/`, `board/`, `overlay/`) |
+| Kernel Driver | https://github.com/KarthikRevoor/mnet-driver | `mnet0` out-of-tree module (`net_device`, NAPI, ethtool) |
+| Applications | https://github.com/KarthikRevoor/mnet-apps | Sender (BME280) + Receiver (SPI LCD + actuator) |
 
 ---
 
@@ -81,7 +81,8 @@ No code reused from previous semesters.
 ---
 
 ## 10. Schedule Page
-Project timeline and sprint boards: **TBD → [Project Schedule]()**
+Project timeline and sprint boards:  
+**[Project Schedule — GitHub Projects](https://github.com/users/KarthikRevoor/projects/3)**
 
 - **Sprint 1:** Buildroot repo + bootable image (headless)  
 - **Sprint 2:** Driver skeleton + Buildroot packaging / autoload  
