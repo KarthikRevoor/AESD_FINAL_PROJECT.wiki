@@ -10,11 +10,28 @@
 
 ### Diagram
 <img width="490" height="865" alt="image" src="https://github.com/user-attachments/assets/2d73ca04-9119-4d62-99ff-e910af82a5c9" />
+<html><body>
+<!--StartFragment--><h2 data-start="1477" data-end="1503">2 . Target Build System</h2>
+<p data-start="1504" data-end="1530"><strong data-start="1504" data-end="1528">Buildroot (headless)</strong></p>
+<ul data-start="1531" data-end="1678">
+<li data-start="1531" data-end="1620">
+<p data-start="1533" data-end="1620">External tree with board configuration, rootfs overlay, and post-build/image scripts.</p>
+</li>
+<li data-start="1621" data-end="1678">
+<p data-start="1623" data-end="1678">Reproducible image for Raspberry Pi 3B⁺ / 4B targets.</p>
+</li>
+</ul>
+<hr data-start="1680" data-end="1683">
+<h2 data-start="1685" data-end="1709">3 . Hardware Platform</h2>
+<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
+Component | Description
+-- | --
+Raspberry Pi | 2 units – Pi-A (sender) & Pi-B (receiver)
+Sensor | BME280 (I²C or SPI) on Pi-A
+Display | SPI LCD (uses /dev/spidev*) on Pi-B
+Actuator | LED / Buzzer on GPIO (Pi-B, optional)
+Network | Cat5e/6 Ethernet cable direct or via switch
 
-2 . Target Build System
-
-Buildroot (headless)
-
-External tree with board configuration, rootfs overlay, and post-build/image scripts.
-
-Reproducible image for Raspberry Pi 3B⁺ / 4B targets.
+</div></div><!--EndFragment-->
+</body>
+</html>
