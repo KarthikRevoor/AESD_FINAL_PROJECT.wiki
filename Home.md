@@ -32,6 +32,47 @@ Display | SPI LCD (uses /dev/spidev*) on Pi-B
 Actuator | LED / Buzzer on GPIO (Pi-B, optional)
 Network | Cat5e/6 Ethernet cable direct or via switch
 
+<html><body>
+<!--StartFragment--><h2 data-start="2038" data-end="2080"> . Open-Source Projects Used (planned)</h2>
+<ul data-start="2081" data-end="2362">
+<li data-start="2081" data-end="2124">
+<p data-start="2083" data-end="2124"><strong data-start="2083" data-end="2095">libgpiod</strong> – user-space GPIO handling</p>
+</li>
+<li data-start="2125" data-end="2185">
+<p data-start="2127" data-end="2185"><strong data-start="2127" data-end="2137">bme280</strong> user-space library (or direct I²C/SPI access)</p>
+</li>
+<li data-start="2186" data-end="2242">
+<p data-start="2188" data-end="2242"><strong data-start="2188" data-end="2206">SPI LCD helper</strong> – framebuffer or spidev interface</p>
+</li>
+<li data-start="2243" data-end="2301">
+<p data-start="2245" data-end="2301"><strong data-start="2245" data-end="2256">busybox</strong>, <strong data-start="2258" data-end="2270">iproute2</strong>, optional <strong data-start="2281" data-end="2293">dropbear</strong> (SSH)</p>
+</li>
+<li data-start="2302" data-end="2362">
+<p data-start="2304" data-end="2362"><em data-start="2304" data-end="2362">(Custom kernel module <code data-start="2327" data-end="2334">mnet0</code> implemented from scratch.)</em></p>
+</li>
+</ul>
+<hr data-start="2364" data-end="2367">
+<h2 data-start="2369" data-end="2411">5 . Previously Discussed Course Content</h2>
+<ul data-start="2412" data-end="2549">
+<li data-start="2412" data-end="2476">
+<p data-start="2414" data-end="2476">Linux kernel modules, <code data-start="2436" data-end="2448">net_device</code>, <strong data-start="2450" data-end="2458">NAPI</strong>, SKB management</p>
+</li>
+<li data-start="2477" data-end="2549">
+<p data-start="2479" data-end="2549">Buildroot external tree setup, rootfs overlays, init/system services</p>
+</li>
+</ul>
+<hr data-start="2551" data-end="2554">
+<h2 data-start="2556" data-end="2574">6 . New Content</h2>
+<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
+Category | Item
+-- | --
+Topics extended | Implementing mnet0 with NAPI RX, ethtool stats, checksum / sequence tracking
+Brand-new topics | SPI LCD rendering via spidev, custom EtherType payload format, two-Pi network demo using only mnet0
+
+</div></div><!--EndFragment-->
+</body>
+</html>
+
 </div></div><!--EndFragment-->
 </body>
 </html>
