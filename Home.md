@@ -2,7 +2,7 @@
 
 **Status:** Proposal / Pre-implementation (Sprint 0)  
 **Goal:** Build a minimal Linux **Ethernet driver** (`mnet0`) on two Raspberry Pis.  
-Send **real sensor** data from **Pi-A** to **Pi-B** **over `mnet0` only**, and show it on an **SPI LCD** (plus optional actuator).
+Transmit **real sensor** data from **Pi-A** to **Pi-B** **over `mnet0` only**, and display it on an **SPI LCD** (plus optional actuator).
 
 ---
 
@@ -66,18 +66,17 @@ No code reused from previous semesters.
 ## 8. Source Code Organization
 | Repo | URL | Contents |
 |------|-----|-----------|
-| OS / Build | `https://github.com/<user>/br-mnet` | Buildroot + external tree (`configs/`, `board/`, `overlay/`) |
-| Kernel Driver | `https://github.com/<user>/mnet-driver` | `mnet0` out-of-tree module (`net_device`, NAPI, ethtool) |
-| Applications | `https://github.com/<user>/mnet-apps` | Sender (BME280) + Receiver (SPI LCD + actuator) |
+| OS / Build | https://github.com/<user>/br-mnet | Buildroot + external tree (`configs/`, `board/`, `overlay/`) |
+| Kernel Driver | https://github.com/<user>/mnet-driver | `mnet0` out-of-tree module (`net_device`, NAPI, ethtool) |
+| Applications | https://github.com/<user>/mnet-apps | Sender (BME280) + Receiver (SPI LCD + actuator) |
 
 ---
 
 ## 9. Group Overview
 | Team Member | Role |
 |--------------|------|
-| **TBD** | Kernel driver, NAPI implementation |
-| **TBD** | Buildroot integration, device-tree overlays |
-| **TBD** | Application layer (sensor, LCD, actuator) |
+| **Karthik Revoor** | Kernel driver, NAPI, SPI LCD integration |
+| **Kaif Shahid Shaikh** | Buildroot integration, device-tree overlays, application layer (sensor + actuator) |
 
 ---
 
@@ -96,4 +95,5 @@ Project timeline and sprint boards: **TBD → [Project Schedule]()**
 
 ---
 
-**Prepared by** _TBD Team Members_ — November 2025
+**Prepared by:**  
+**Karthik Revoor** & **Kaif Shahid Shaikh** — November 2025
