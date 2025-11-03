@@ -1,4 +1,4 @@
-#Two-Raspberry-Pi Ethernet Driver Demo (Sensor → SPI LCD) using mnet
+# Two-Raspberry-Pi Ethernet Driver Demo (Sensor → SPI LCD) using mnet
 
 **Status:** Proposal / Pre-implementation (Sprint 0)  
 **Goal:** Build a minimal Linux **Ethernet driver** (`mnet0`) on two Raspberry Pis.  
