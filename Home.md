@@ -20,7 +20,7 @@ Transmit **real sensor** data from **Pi-A** to **Pi-B** **over `mnet0` only**, a
 ## 2. Target Build System
 **Buildroot (headless)**  
 - External tree with board configuration, rootfs overlay, and post-build/image scripts.  
-- Reproducible image for Raspberry Pi 3B⁺ / 4B targets.
+- Reproducible image for Raspberry Pi 4B.
 
 ---
 
