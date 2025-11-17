@@ -66,8 +66,7 @@ No code reused from previous semesters.
 ## 8. Source Code Organization
 | Repo | URL | Contents |
 |------|-----|-----------|
-| OS / Build | https://github.com/KarthikRevoor/br-mnet | Buildroot + external tree (`configs/`, `board/`, `overlay/`) |
-| Kernel Driver | https://github.com/KarthikRevoor/mnet-driver | `mnet0` out-of-tree module (`net_device`, NAPI, ethtool) |
+| Buildroot/Kernel driver | https://github.com/KarthikRevoor/AESD_FINAL_PROJECT/tree/main | Buildroot + mnet0 kernel driver |
 | Applications | https://github.com/KarthikRevoor/mnet-apps | Sender (BME280) + Receiver (SPI LCD + actuator) |
 
 ---
