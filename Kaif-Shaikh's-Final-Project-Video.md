@@ -21,7 +21,7 @@ Our project implements a **custom Ethernet driver (MNET)** that transmits **BME2
 
 ## Video Outline
 
-**Video Link:** \<TODO: Insert Drive or YouTube Link>
+**Video Link:** https://drive.google.com/file/d/127f-4LxbNV2-elIdA8K2QFg2t7tIgwcH/view?usp=sharing
 
 The video demonstrates:
 
