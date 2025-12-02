@@ -1,71 +1,80 @@
-Overview
+# Kaif Shaikh – Final Project Video
 
-This page provides an overview of Kaif Shaikh’s contributions to the AESD Final Project.
-Our project implements a custom Ethernet driver (MNET) that transmits BME280 temperature data from Raspberry Pi-A to Raspberry Pi-B using a fully custom kernel-space pipeline, along with an LCD display on the receiver side.
+## Overview
 
-My contributions include:
+This page provides an overview of **Kaif Shaikh’s contributions** to the AESD Final Project.
 
-* Developing and debugging the BME280 I²C kernel driver
+Our project implements a **custom Ethernet driver (MNET)** that transmits **BME280 temperature data** from Raspberry Pi-A to Raspberry Pi-B using a fully custom kernel-space pipeline, along with an LCD display on the receiver side.
 
-* Integrating the driver into Buildroot as a custom package
+### My Contributions
+- Developing and debugging the **BME280 I²C kernel driver**
+- Integrating the driver into **Buildroot** as a custom package
+- Designing the complete **S98 init script** to:
+  - Initialize the I²C bus  
+  - Mount debugfs  
+  - Load MNET + BME280 kernel modules  
+  - Start the LCD program on Pi-B  
+- Ensuring end-to-end communication flow:  
+  **Sensor → Pi-A → MNET → Ethernet → Pi-B → LCD**
 
-* Designing the full S98 init script to initialize I2C, mount debugfs, load MNET + BME drivers, and run the LCD program
+---
 
-* Ensuring stable end-to-end flow: Sensor → Pi-A → MNET driver → Ethernet → Pi-B → LCD
+## Video Outline
 
-Video Outline
-Video Link: <TODO: Insert Drive or YouTube Link>
+**Video Link:** \<TODO: Insert Drive or YouTube Link>
 
 The video demonstrates:
 
-1. System Setup & Working
+### System Setup & Working
+- Raspberry Pi-A with **BME280** on I²C  
+- Raspberry Pi-B with **I²C LCD**  
+- Both Pis running our **custom Buildroot image**  
+- Automatic module loading through the **S98 startup script**
 
-Raspberry Pi-A with BME280 connected on I²C
+### BME280 Driver & S98 Script Explanation
+- How the BME280 probe sequence works  
+- Why the driver needs the I²C bus to be ready  
+- How the S98 script loads all modules in the correct order  
+- How debugfs is mounted and used by the MNET driver  
 
-Raspberry Pi-B with I²C LCD connected
+---
 
-Both Pis booted with our custom Buildroot image
+## Challenges
 
-2. BME280 Driver ans S98 Code explaination
+### **1. BME280 Probe Failing During Boot**
+- Driver loaded fine manually (`modprobe bme280_driver`)
+- But failed during S98 auto-load because the **I²C bus was not initialized yet**
 
-Challenges
-My most difficult challenge when implementing this project were:
+**Fix:**  
+- Load `i2c-dev` and `i2c_bcm2835` first  
+- Add a delay + bus-ready check before probing the BME280 driver  
+- Add retry logic inside the S98 script  
 
-BME280 Probe Failing During Boot
+---
 
-* Driver loaded manually after boot (modprobe bme280_driver) worked
+### **2. debugfs Not Mounted → MNET Temp File Missing**
+- MNET exposes temperature at:  
+  `/sys/kernel/debug/mnet/temp_mdegc`
+- LCD program could not read the value because **debugfs was not mounted**
 
-But failed during S98 auto-load because I²C bus was not initialized yet
+**Fix:**  
+- Mount debugfs in S98 early during boot  
+- Validate mount using `/proc/mounts`
 
-Fixed by:
+---
 
-Loading i2c-dev and i2c_bcm2835 and waitinf for I2C bus to be ready before probing the custom Bme280 Driver
+## Lessons Learned
 
-Adding retry and detection logic in S98
+### **Driver Initialization Order Matters**
+The BME280 driver worked manually but failed at boot.  
+I learned that **kernel drivers must load only after the hardware bus is ready**, and the S98 script must enforce that order.
 
-debugfs Not Mounted → MNET Temp File Missing
+### **Kernel Debugging Tools Are Critical**
+Using:
+- `dmesg`
+- `dev_info()` logs
+- debugfs entries
 
-MNET driver exposes data at /sys/kernel/debug/mnet/temp_mdegc
+helped trace probe failures, I²C issues, and MNET RX handler events.  
+This taught me how important kernel-space debugging tools are in real embedded Linux development.
 
-LCD program couldn’t read it
-
-Root cause: debugfs was not mounted early at boot
-
-Fixed by mounting debugfs in S98 every boot
-...
-Lessons Learned
-The most important topics I learned from this project were:
-Driver Initialization Order Matters
-
-The BME280 driver failed to probe during boot even though it worked manually.
-This taught me that kernel modules depending on hardware buses must only load after the bus is initialized.
-Fixing the order in the S98 script was a key takeaway.
-
-Using dmesg, custom dev_info() logs, and debugfs entries helped trace:
-
-Probe sequence
-
-I²C failures
-
-MNET RX handler events
-...
