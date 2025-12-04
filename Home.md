@@ -90,7 +90,7 @@ Project timeline and sprint boards:
 ---
 
 ## 11. Demo Video (Planned)
-- **End-to-end demo:** Pi-A sensor change → Ethernet → Pi-B SPI LCD update (+ actuator) — *To be added*  
+- **End-to-end demo:** Karthik Revoor — *[demo video](https://drive.google.com/file/d/15fnRVA7ng0YCxgJQkqZfbN7Bi9adn0ym/view?usp=sharing)*  
 - **Driver stats & capture:** `ethtool -S mnet0` and `tcpdump -i mnet0` PCAP logs — *To be added*
 
 ---
