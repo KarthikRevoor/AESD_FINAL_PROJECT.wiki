@@ -6,13 +6,12 @@ See [video](https://drive.google.com/file/d/1UihBrXmEBcdWekl43LL0ZBSmB-mYePd8/vi
 Our project implements a **custom Ethernet driver (MNET)** that transmits **BME280 temperature data** from Raspberry Pi-A to Raspberry Pi-B using a fully custom kernel-space pipeline, along with an LCD display on the receiver side.
 
 ### My Contributions
-- Developing and debugging the **BME280 I²C kernel driver**
-- Integrating the driver into **Buildroot** as a custom package
-- Designing the complete **S98 init script** to:
-  - Initialize the I²C bus  
-  - Mount debugfs  
-  - Load MNET + BME280 kernel modules  
-  - Start the LCD program on Pi-B  
+- Developing and debugging the **custom mnet0 virtual netwrok driver**
+- Developing and debugging the **LCD user space driver**
+- Integrating all the drivers into **Buildroot** as a custom package
+- Design and Maintain the entire buildroot and application project repos.
+- Implement the custom build.sh file and installing the required dependencies.
+- Ensuring the working of individual driver.
 - Ensuring end-to-end communication flow:  
   **Sensor → Pi-A → MNET → Ethernet → Pi-B → LCD**
 
