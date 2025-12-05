@@ -20,12 +20,12 @@ Our project implements a **custom Ethernet driver (MNET)** that transmits **BME2
 
 ## Video Outline
 
-**Video Link:** https://drive.google.com/file/d/127f-4LxbNV2-elIdA8K2QFg2t7tIgwcH/view?usp=sharing
+**Video Link:** https://drive.google.com/file/d/1UihBrXmEBcdWekl43LL0ZBSmB-mYePd8/view?usp=sharing
 
 The video demonstrates:
 
 ### System Setup & Working
-- Raspberry Pi-A with **BME280** on I²C  
+- Raspberry Pi-A with mnet0 driver  
 - Raspberry Pi-B with **I²C LCD**  
 - Both Pis running our **custom Buildroot image**  
 - Automatic module loading through the **S98 startup script**
