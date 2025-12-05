@@ -40,7 +40,6 @@ The video demonstrates:
 
 ## Challenges
 
-### **1. BME280 Probe Failing During Boot**
 - Packet building. Struggled a bit when developing the tx packets inducing thee headers and payload, source and dest mac.
 - Implementation of e-ink display with SPI. Running a python script for an LCD with multiple dependencies in the buildroot image and debugging it.
 - Implementing the driver and the verification, using wire shark, manual pinging etc. Easy stuff but lot of commands to type.
